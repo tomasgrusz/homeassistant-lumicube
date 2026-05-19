@@ -1,0 +1,27 @@
+name: Lumicube Daemon
+slug: lumicube_daemon
+version: "1.9.0"
+description: Run the Lumicube daemon inside Home Assistant OS and expose its API.
+arch:
+  - aarch64
+  - armv7
+  - armhf
+startup: services
+boot: auto
+init: false
+host_network: true
+ports:
+  8686/tcp: 8686
+  2020/tcp: 2020
+ports_description:
+  8686/tcp: Lumicube web UI and REST API
+  2020/tcp: Daemon TCP socket
+devices:
+  - /dev/serial0
+  - /dev/ttyAMA0
+  - /dev/ttyS0
+options:
+  serial_device: /dev/serial0
+schema:
+  serial_device: str
+webui: http://[HOST]:[PORT:8686]/
